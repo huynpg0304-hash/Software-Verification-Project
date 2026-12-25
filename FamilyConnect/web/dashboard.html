@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FamilyConnect – Tổng quan</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body data-page="dashboard">
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main">
+<div class="page-head"><h1>Tổng quan</h1><button type="button" class="btn secondary" id="export-report" hidden>Xuất báo cáo</button></div>
+<div class="muted" id="dash-notice" role="alert" hidden></div>
+<section class="grid">
+  <div class="card stat"><b id="stat-users">—</b><span>Tài khoản</span></div>
+  <div class="card stat"><b id="stat-members">—</b><span>Thành viên trong gia phả</span></div>
+  <div class="card stat"><b id="stat-generations">—</b><span>Số thế hệ</span></div>
+  <div class="card stat"><b id="stat-posts">—</b><span>Bài đăng</span></div>
+  <div class="card stat"><b id="stat-events">—</b><span>Sự kiện</span></div>
+  <div class="card stat"><b id="stat-heritage">—</b><span>Tài liệu di sản</span></div>
+</section>
+<section class="grid">
+  <div class="card"><h2>Phân bố giới tính</h2>
+    <span class="muted" id="gender-MALE-text">Nam · 0%</span><div class="bar"><i id="gender-MALE-bar" style="width:0%"></i></div>
+    <span class="muted" id="gender-FEMALE-text">Nữ · 0%</span><div class="bar"><i id="gender-FEMALE-bar" style="width:0%"></i></div>
+    <span class="muted" id="gender-OTHER-text">Khác · 0%</span><div class="bar"><i id="gender-OTHER-bar" style="width:0%"></i></div>
+  </div>
+<div class="card">
+    <h2>🔔 Sự kiện sắp tới</h2>
+    <p class="muted">Nhắc nhở sự kiện trong 7 ngày tới</p>
+
+    <ul class="list" id="upcoming-events">
+        <li>Đang tải sự kiện...</li>
+    </ul>
+
+    <a href="events.html" class="btn secondary">
+        Xem tất cả sự kiện
+    </a>
+</div>
+</section>
+<section class="card"><h2>Hoạt động gần đây</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Thời gian</th><th>Người dùng</th><th>Hoạt động</th></tr></thead>
+    <tbody id="activity-body">
+      <tr><td></td><td>Đang tải...</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>
+<script type="module" src="src/components/Layout.js"></script>
+<script type="module" src="src/components/EnumBinder.js"></script>
+<script type="module" src="src/controllers/EventReminderController.js"></script>
+<script type="module">
+  import { DashboardController } from './src/controllers/DashboardController.js';
+  new DashboardController().init();
+</script>
+</body>
+</html>
